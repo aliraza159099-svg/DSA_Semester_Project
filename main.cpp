@@ -3,6 +3,19 @@
 #include "include/globals.h"
 #include "include/snake.h"
 
+double last_updated_time = 0;
+double checkInterval(double interval)
+{
+
+    double current_time = GetTime();
+    if (current_time - last_updated_time >= interval)
+    {
+        last_updated_time = current_time;
+        return true;
+    }
+    return false;
+}
+
 int main()
 {
 
@@ -20,14 +33,15 @@ int main()
         // starts the drawing
         BeginDrawing();
 
-        // set the background to green
         ClearBackground(BLACK);
 
-        // // calling the method of Food
-        // food.draw();
-        // // end the drawing
-
-        // snake.Draw();
+        snake.Draw();
+        // Update the snake every 0.2 seconds so that it doesn't move too fast;
+        if (checkInterval(0.2))
+        {
+            snake.Update();
+        }
+        snake.Control();
 
         EndDrawing();
     }

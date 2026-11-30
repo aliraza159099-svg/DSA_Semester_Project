@@ -4,11 +4,11 @@
 // Default constructor for testing
 Snake::Snake()
 {
+    // default direction of the snake is moving to the right
+    snake_direction = {1, 0};
     body.insertFront(Vector2{6, 9});
     body.insertRear(Vector2{5, 9});
 }
-
-my_deque<Vector2> body;
 
 void Snake::Draw()
 {
@@ -21,8 +21,33 @@ void Snake::Draw()
         DrawRectangle(segment_of_snake.x, segment_of_snake.y, segment_of_snake.width, segment_of_snake.height, WHITE);
     }
 };
-void Snake::Update() {
+void Snake::Update()
+{
+    body.deleteRear();
+    // New front will be in the direction of the snake;
+    Vector2 new_front = {body[0].x + snake_direction.x, body[0].y + snake_direction.y};
+    body.insertFront(new_front);
 };
+
+void Snake::Control()
+{
+    if (IsKeyDown(KEY_UP))
+    {
+        snake_direction = {0, -1};
+    }
+    else if (IsKeyDown(KEY_DOWN))
+    {
+        snake_direction = {0, 1};
+    }
+    else if (IsKeyDown(KEY_LEFT))
+    {
+        snake_direction = {-1, 0};
+    }
+    else if (IsKeyDown(KEY_RIGHT))
+    {
+        snake_direction = {1, 0};
+    }
+}
 
 Snake::~Snake()
 {
