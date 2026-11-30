@@ -82,6 +82,9 @@ void my_deque<T>::deleteRear()
         std::cout << "The deque is empty \n";
         return;
     }
+
+    rear = (rear - 1) % maxSize;
+    counter--;
 };
 
 // Overloading the [] operator
