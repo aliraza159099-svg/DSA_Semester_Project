@@ -32,3 +32,6 @@ void Snake::Update() {
 Snake::~Snake()
 {
 }
+ void Snake::Control(){
+    
+ }
