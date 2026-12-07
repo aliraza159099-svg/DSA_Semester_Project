@@ -7,12 +7,13 @@ class Snake
 {
 
 public:
+    Vector2 snake_direction;
+    my_deque<Vector2> body;
     Snake();
     ~Snake();
-    my_deque<Vector2> body;
 
     void Draw();
     void Update();
-    Vector2 direction;
+    void Control();
 };
 #endif

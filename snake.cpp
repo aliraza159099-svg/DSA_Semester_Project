@@ -6,6 +6,8 @@
 // Default constructor for testing
 Snake::Snake()
 {
+    // default direction of the snake is moving to the right
+    snake_direction = {1, 0};
     body.insertFront(Vector2{6, 9});
     body.insertRear(Vector2{5, 9});
     body.insertRear(Vector2{4, 9});
@@ -13,8 +15,6 @@ Snake::Snake()
     body.insertRear(Vector2{2, 9});
 }
 
-my_deque<Vector2> body;
-Vector2 direction = {1,0};
 void Snake::Draw()
 {
     for (int i = 0; i < body.counter; i++)
@@ -27,7 +27,6 @@ void Snake::Draw()
     }
 };
 void Snake::Update() {
-        body.pop_back();
 };
 
 Snake::~Snake()
