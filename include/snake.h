@@ -13,5 +13,6 @@ public:
 
     void Draw();
     void Update();
+    Vector2 direction;
 };
 #endif
