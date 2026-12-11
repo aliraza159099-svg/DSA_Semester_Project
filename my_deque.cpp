@@ -64,7 +64,7 @@ void my_deque<T>::deleteFront()
 template <typename T>
 void my_deque<T>::insertRear(T data)
 {
-    if (counter > maxSize)
+    if (counter >= maxSize)
     {
         std::cout << "The deque is full \n";
         return;

@@ -10,9 +10,6 @@ Snake::Snake()
     snake_direction = {1, 0};
     body.insertFront(Vector2{6, 9});
     body.insertRear(Vector2{5, 9});
-    body.insertRear(Vector2{4, 9});
-    body.insertRear(Vector2{3, 9});
-    body.insertRear(Vector2{2, 9});
 }
 
 void Snake::Draw()
@@ -34,21 +31,23 @@ void Snake::Update()
     body.insertFront(new_front);
 };
 
+// Updates the snake's movement direction based on keyboard input,
+// preventing 180-degree reversals into its own body mean if the snake is moving right we can't move it left and vice versa
 void Snake::Control()
 {
-    if (IsKeyDown(KEY_UP))
+    if (IsKeyDown(KEY_UP) && snake_direction.y != 1)
     {
         snake_direction = {0, -1};
     }
-    else if (IsKeyDown(KEY_DOWN))
+    else if (IsKeyDown(KEY_DOWN) && snake_direction.y != -1)
     {
         snake_direction = {0, 1};
     }
-    else if (IsKeyDown(KEY_LEFT))
+    else if (IsKeyDown(KEY_LEFT) && snake_direction.x != 1)
     {
         snake_direction = {-1, 0};
     }
-    else if (IsKeyDown(KEY_RIGHT))
+    else if (IsKeyDown(KEY_RIGHT) && snake_direction.x != -1)
     {
         snake_direction = {1, 0};
     }
@@ -57,6 +56,3 @@ void Snake::Control()
 Snake::~Snake()
 {
 }
- void Snake::Control(){
-    
- }
