@@ -11,9 +11,10 @@ public:
     my_deque<Vector2> body;
     Snake();
     ~Snake();
-
+    bool addSegment;
     void Draw();
     void Update();
     void Control();
+    void Reset();
 };
 #endif

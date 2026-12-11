@@ -15,6 +15,7 @@ public:
     void unload();
     // the draw method to draw the food object
     void draw();
+    bool addSegment; //for the growth of the snake
     bool ElementInDeque(Vector2 element, my_deque<Vector2>& snake);
     Vector2 GenerateRandomPos(my_deque<Vector2>& snake);
 };

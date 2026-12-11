@@ -83,7 +83,7 @@ void my_deque<T>::deleteRear()
         return;
     }
 
-    rear = (rear - 1) % maxSize;
+    rear = (rear - 1 + maxSize) % maxSize;
     counter--;
 };
 

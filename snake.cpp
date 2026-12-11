@@ -1,7 +1,7 @@
 #include "snake.h"
 #include "globals.h"
 #include <raylib.h>
-#include <vector>
+
 #include<deque>
 // Default constructor for testing
 Snake::Snake()
@@ -10,6 +10,8 @@ Snake::Snake()
     snake_direction = {1, 0};
     body.insertFront(Vector2{6, 9});
     body.insertRear(Vector2{5, 9});
+    body.insertRear(Vector2{7, 9});
+
 }
 
 void Snake::Draw()
@@ -23,12 +25,17 @@ void Snake::Draw()
         DrawRectangleRounded(segment_of_snake,0.6,6,DARKGREEN);
     }
 };
+
 void Snake::Update()
 {
-    body.deleteRear();
-    // New front will be in the direction of the snake;
+    
     Vector2 new_front = {body[0].x + snake_direction.x, body[0].y + snake_direction.y};
     body.insertFront(new_front);
+    if(addSegment == true){
+        addSegment = false;
+    }else{
+        body.deleteRear();
+    }
 };
 
 // Updates the snake's movement direction based on keyboard input,
@@ -51,6 +58,18 @@ void Snake::Control()
     {
         snake_direction = {1, 0};
     }
+}
+//snake reset method
+void Snake::Reset(){
+    //brfore insering the new positions remove the already having grids of snake
+    while (body.counter > 0)
+    { 
+        body.deleteRear(); 
+    }
+    body.insertRear(Vector2{5, 9});
+    body.insertFront(Vector2{6, 9});
+    body.insertRear(Vector2{7, 9});
+    snake_direction = {1, 0};
 }
 
 Snake::~Snake()

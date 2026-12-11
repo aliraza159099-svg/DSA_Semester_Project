@@ -11,6 +11,7 @@ Food::Food()
     ImageResize(&image, CELL_SIZE, CELL_SIZE);
     texture = LoadTextureFromImage(image);
     UnloadImage(image);
+    addSegment = false;
 }
 // the food destructor
 Food::~Food()
