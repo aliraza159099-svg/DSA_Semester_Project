@@ -91,11 +91,23 @@ void my_deque<T>::deleteRear()
 template <typename T>
 T &my_deque<T>::operator[](const int i)
 {
-    if (i > counter)
+    if (i < 0 || i >= counter)
     {
         std::cout << "Index out of bounds " << std::endl;
     }
     return array[(front + i) % maxSize];
 };
+
+template <typename T>
+T my_deque<T>::getFront()
+{
+
+    return this->array[front];
+}
+template <typename T>
+T my_deque<T>::getRear()
+{
+    return this->array[(rear - 1 + maxSize) % maxSize];
+}
 
 template class my_deque<Vector2>;

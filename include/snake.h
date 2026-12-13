@@ -9,6 +9,7 @@ class Snake
 public:
     Vector2 snake_direction;
     my_deque<Vector2> body;
+    bool AI;
     Snake();
     ~Snake();
     bool addSegment;

@@ -2,16 +2,13 @@
 #include "globals.h"
 #include <raylib.h>
 
-#include<deque>
+#include <deque>
 // Default constructor for testing
 Snake::Snake()
 {
     // default direction of the snake is moving to the right
     snake_direction = {1, 0};
     body.insertFront(Vector2{6, 9});
-    body.insertRear(Vector2{5, 9});
-    body.insertRear(Vector2{7, 9});
-
 }
 
 void Snake::Draw()
@@ -22,18 +19,22 @@ void Snake::Draw()
         float y = body[i].y;
         float snake_body_size = CELL_SIZE;
         Rectangle segment_of_snake = Rectangle{x * snake_body_size, y * snake_body_size, snake_body_size, snake_body_size};
-        DrawRectangleRounded(segment_of_snake,0.6,6,DARKGREEN);
+        DrawRectangleRounded(segment_of_snake, 0.2, 6, DARKGREEN);
     }
 };
 
 void Snake::Update()
 {
-    
+
     Vector2 new_front = {body[0].x + snake_direction.x, body[0].y + snake_direction.y};
+
     body.insertFront(new_front);
-    if(addSegment == true){
+    if (addSegment == true)
+    {
         addSegment = false;
-    }else{
+    }
+    else
+    {
         body.deleteRear();
     }
 };
@@ -58,17 +59,21 @@ void Snake::Control()
     {
         snake_direction = {1, 0};
     }
-}
-//snake reset method
-void Snake::Reset(){
-    //brfore insering the new positions remove the already having grids of snake
-    while (body.counter > 0)
-    { 
-        body.deleteRear(); 
+
+    else if (IsKeyPressed(KEY_A))
+    {
+        this->AI = !AI;
     }
-    body.insertRear(Vector2{5, 9});
+}
+// snake reset method
+void Snake::Reset()
+{
+    // brfore insering the new positions remove the already having grids of snake
+    while (body.counter > 0)
+    {
+        body.deleteRear();
+    }
     body.insertFront(Vector2{6, 9});
-    body.insertRear(Vector2{7, 9});
     snake_direction = {1, 0};
 }
 
