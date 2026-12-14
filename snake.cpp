@@ -60,9 +60,15 @@ void Snake::Control()
         snake_direction = {1, 0};
     }
 
-    else if (IsKeyPressed(KEY_A))
+    // Turning on ai with A
+    if (IsKeyPressed(KEY_A))
     {
         this->AI = !AI;
+    }
+    // Turning on hint for shortest path with H
+    if (IsKeyPressed(KEY_H))
+    {
+        this->show_shortest_path = !show_shortest_path;
     }
 }
 // snake reset method

@@ -2,6 +2,6 @@
 #define H_GLOBALS
 
 #define CELL_SIZE 20
-#define CELL_COUNT 20
+#define CELL_COUNT 30
 
 #endif

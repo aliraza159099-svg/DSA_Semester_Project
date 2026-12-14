@@ -8,6 +8,7 @@
 class Game
 {
 public:
+    uint score = 0;
     Game();
     Snake snake;
     Food food;
@@ -23,6 +24,7 @@ public:
     void GameOver();
     void Unload();
     void ShowShortestPath();
+    void ComputeShortestPath(std::pair<int, int> &target);
 };
 
 #endif // GAME_H

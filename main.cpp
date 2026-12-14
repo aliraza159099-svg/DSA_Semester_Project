@@ -29,14 +29,12 @@ int main()
         // starts the drawing
         BeginDrawing();
         ClearBackground(BLACK);
-        // Update the snake every 0.1 seconds so that it doesn't move too fast;
         if (checkInterval(0.1))
         {
             game.Update();
         }
-        game.snake.Control();
+        game.Control();
         game.Draw();
-        game.ShowShortestPath();
 
         EndDrawing();
     }

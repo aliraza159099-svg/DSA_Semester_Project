@@ -79,7 +79,6 @@ std::vector<std::pair<int, int>> GridGraph::BFS(Snake &snake, std::pair<int, int
             current = predecessor[current.first][current.second];
         }
     }
-
     std::reverse(vector_to_return.begin(), vector_to_return.end());
     return vector_to_return;
 }

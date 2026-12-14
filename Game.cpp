@@ -7,6 +7,11 @@ Game::Game()
 void Game::Draw()
 {
     food.draw();
+    // show the shortest path if the hint is turned on
+    if (this->snake.show_shortest_path)
+    {
+        this->ShowShortestPath();
+    }
     snake.Draw();
 }
 
@@ -15,11 +20,16 @@ void Game::Update()
     // the game will only update if its running
     if (running)
     {
-        // If the AI is turned for snake
-        if (snake.AI)
+        // Computing the shortest path every time
+        std::pair<int, int> target = {food.position.x, food.position.y};
+        this->ComputeShortestPath(target);
+
+        //  If the AI is turned on for snake
+
+        if (snake.AI && this->shortest_path.size() >= 2)
         {
-            snake.snake_direction.x = this->shortest_path[1].first - snake.body.getFront().x;
-            snake.snake_direction.y = this->shortest_path[1].second - snake.body.getFront().y;
+            this->snake.snake_direction.x = this->shortest_path[1].first - snake.body.getFront().x;
+            this->snake.snake_direction.y = this->shortest_path[1].second - snake.body.getFront().y;
         }
 
         snake.Update();
@@ -27,13 +37,12 @@ void Game::Update()
         CheckCollisionWithEdges();
         CheckCollisionWithTail();
     }
-    // if not running go to the control
-    Control();
 }
 
 void Game::Control()
 {
     snake.Control();
+
     if (IsKeyDown(KEY_UP) || IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_RIGHT))
     {
         running = true;
@@ -46,6 +55,7 @@ void Game::CheckCollisionWithFood()
     // Vector2Equals returns 0 if the osition are same for the sanke head and the food
     if (Vector2Equals(snake.body[0], food.position))
     {
+        this->score++;
         food.position = food.GenerateRandomPos(snake.body);
         snake.addSegment = true;
     }
@@ -81,14 +91,14 @@ void Game::CheckCollisionWithTail()
         }
     }
 }
+void Game::ComputeShortestPath(std::pair<int, int> &target)
+{
+    std::pair<int, int> snake_position(snake.body.getFront().x, snake.body.getFront().y);
+
+    this->shortest_path = gridGraph.BFS(snake, target);
+}
 void Game::ShowShortestPath()
 {
-
-    std::pair<int, int> snake_position(snake.body.getFront().x, snake.body.getFront().y);
-    std::pair<int, int> food_position(food.position.x, food.position.y);
-
-    this->shortest_path = gridGraph.BFS(snake, food_position);
-
     for (auto pair : shortest_path)
     {
         DrawCircle(pair.first * CELL_SIZE + CELL_SIZE / 2, pair.second * CELL_SIZE + CELL_SIZE / 2, 3, GOLD);

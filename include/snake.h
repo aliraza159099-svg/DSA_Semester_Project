@@ -10,6 +10,7 @@ public:
     Vector2 snake_direction;
     my_deque<Vector2> body;
     bool AI;
+    bool show_shortest_path;
     Snake();
     ~Snake();
     bool addSegment;
