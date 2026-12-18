@@ -2,7 +2,7 @@
 #include <iostream>
 Game::Game()
 {
-    running = true;
+    running = false;
 }
 void Game::Draw()
 {
@@ -13,6 +13,31 @@ void Game::Draw()
         this->ShowShortestPath();
     }
     snake.Draw();
+
+    // Score
+    DrawText(TextFormat("Score: %u", score), 10, 8, 24, WHITE);
+
+    // Start menu if the game is not started yet
+    if (state == 0)
+    {
+        DrawRectangle(0, 0, 600, 600, Fade(BLACK, 0.65f));
+        DrawText("SNAKE GAME", 150, 90, 50, GREEN);
+        DrawText("Select Level", 200, 190, 30, WHITE);
+        DrawText("1 - Slow", 230, 245, 25, YELLOW);
+        DrawText("2 - Medium", 230, 285, 25, YELLOW);
+        DrawText("3 - High", 230, 325, 25, YELLOW);
+        DrawText(snake.AI ? "Press A for AI  [OFF]" : "Press A for AI  [ON]", 180, 410, 25, WHITE);
+        DrawText(snake.show_shortest_path ? "Press H for shortest path  [ON]" : "Press H for shortest path  [OFF]", 120, 450, 25, WHITE);
+    }
+
+    // Game over
+    if (state == 2)
+    {
+        DrawRectangle(0, 0, 600, 600, Fade(BLACK, 0.75f));
+        DrawText("GAME OVER", 140, 220, 60, RED);
+        DrawText(TextFormat("Score: %u", score), 225, 300, 30, WHITE);
+        DrawText("Press ENTER for menu", 170, 360, 25, GRAY);
+    }
 }
 
 void Game::Update()
@@ -41,11 +66,28 @@ void Game::Update()
 
 void Game::Control()
 {
-    snake.Control();
-
-    if (IsKeyDown(KEY_UP) || IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_RIGHT))
+    if (state == 0) // menu
     {
-        running = true;
+        if (IsKeyPressed(KEY_ONE))
+            StartGame(0.5); // slow
+        if (IsKeyPressed(KEY_TWO))
+            StartGame(0.3); // medium
+        if (IsKeyPressed(KEY_THREE))
+            StartGame(0.1); // high
+        //if A is preesed the bool value of Sanke Ai reverse
+        if (IsKeyPressed(KEY_A))
+            snake.AI = !snake.AI;
+            //if the H is presssed then the bool for shortest path will reverse
+        if (IsKeyPressed(KEY_H))
+            snake.show_shortest_path = !snake.show_shortest_path;
+    }
+    else if (state == 1) // playing
+    {
+        snake.Control();
+    }
+    else if (IsKeyPressed(KEY_ENTER)) // game over -> back to menu
+    {
+        state = 0;
     }
 }
 
@@ -55,7 +97,7 @@ void Game::CheckCollisionWithFood()
     // Vector2Equals returns 0 if the osition are same for the sanke head and the food
     if (Vector2Equals(snake.body[0], food.position))
     {
-        this->score++;
+        this->score += 5;
         food.position = food.GenerateRandomPos(snake.body);
         snake.addSegment = true;
     }
@@ -75,9 +117,8 @@ void Game::CheckCollisionWithEdges()
 // Game over function implementation
 void Game::GameOver()
 {
-    snake.Reset();
-    food.position = food.GenerateRandomPos(snake.body);
     running = false;
+    state = 2;
 }
 // Implementation of CheckColision with Tail
 void Game::CheckCollisionWithTail()
@@ -108,4 +149,15 @@ void Game::ShowShortestPath()
 void Game::Unload()
 {
     food.unload(); // Unloads food texture when game closes
+}
+//the graphic function at the start of the game
+void Game::StartGame(double interval)
+{
+    snake.Reset();
+    food.position = food.GenerateRandomPos(snake.body);
+    shortest_path.clear();
+    score = 0;
+    move_interval = interval;
+    running = true;
+    state = 1;
 }

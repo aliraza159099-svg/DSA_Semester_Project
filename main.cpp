@@ -29,7 +29,7 @@ int main()
         // starts the drawing
         BeginDrawing();
         ClearBackground(BLACK);
-        if (checkInterval(0.1))
+        if (checkInterval(game.move_interval))
         {
             game.Update();
         }

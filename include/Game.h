@@ -15,6 +15,8 @@ public:
     GridGraph gridGraph;
     std::vector<std::pair<int, int>> shortest_path;
     bool running;
+    int state = 0;               // 0 = menu, 1 = playing, 2 = game over
+    double move_interval = 0.6;  // seconds between snake moves
     void Draw();
     void Update();
     void Control();
@@ -25,6 +27,7 @@ public:
     void Unload();
     void ShowShortestPath();
     void ComputeShortestPath(std::pair<int, int> &target);
+    void StartGame(double interval);
 };
 
 #endif // GAME_H

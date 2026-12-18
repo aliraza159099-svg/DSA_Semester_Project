@@ -9,11 +9,11 @@ class Snake
 public:
     Vector2 snake_direction;
     my_deque<Vector2> body;
-    bool AI;
-    bool show_shortest_path;
+    bool AI = false;
+    bool show_shortest_path = false;
+    bool addSegment = false;
     Snake();
     ~Snake();
-    bool addSegment;
     void Draw();
     void Update();
     void Control();
