@@ -2,7 +2,6 @@
 #include "globals.h"
 #include <raylib.h>
 
-#include <deque>
 // Default constructor for testing
 Snake::Snake()
 {
@@ -17,19 +16,22 @@ void Snake::Draw()
     {
         float x = body[i].x;
         float y = body[i].y;
-        float snake_body_size = CELL_SIZE;
-        Rectangle segment_of_snake = Rectangle{x * snake_body_size, y * snake_body_size, snake_body_size, snake_body_size};
-        DrawRectangleRounded(segment_of_snake, 0.2, 6, DARKGREEN);
+        float snake_segment = CELL_SIZE;
+        Rectangle segment_of_snake = Rectangle{x * snake_segment, y * snake_segment, snake_segment, snake_segment};
+        //making a riunded rectangle
+        DrawRectangleRounded(segment_of_snake, 0.5, 6, DARKGREEN);
     }
 };
 
 void Snake::Update()
 {
 
+    //the new segment is added to the sanke in the direction in which its moving
     Vector2 new_front = {body[0].x + snake_direction.x, body[0].y + snake_direction.y};
 
     body.insertFront(new_front);
-    if (addSegment == true)
+    //if the sanke has eaten the food then rear will not delete and the size increase by one segment
+    if (addSegment == true) 
     {
         addSegment = false;
     }
@@ -43,38 +45,42 @@ void Snake::Update()
 // preventing 180-degree reversals into its own body mean if the snake is moving right we can't move it left and vice versa
 void Snake::Control()
 {
+    //if the Key_up is pressed and the sanke is not moving up the sanke's direction can cahange to up
     if (IsKeyDown(KEY_UP) && snake_direction.y != 1)
     {
         snake_direction = {0, -1};
     }
+    //if the Key_down is pressed and the sanke is not moving down the sanke's direction can change to down
     else if (IsKeyDown(KEY_DOWN) && snake_direction.y != -1)
     {
         snake_direction = {0, 1};
     }
+    //if the Key_left is pressed and the sanke is not moving left the sanke's direction can cahange to left
     else if (IsKeyDown(KEY_LEFT) && snake_direction.x != 1)
     {
         snake_direction = {-1, 0};
     }
+    //if the Key_right is pressed and the sanke is not moving right the sanke's direction can change to right
     else if (IsKeyDown(KEY_RIGHT) && snake_direction.x != -1)
     {
         snake_direction = {1, 0};
     }
 
-    // Turning on ai with A
+    // Toggling  ai mode with A
     if (IsKeyPressed(KEY_A))
     {
         this->AI = !AI;
     }
-    // Turning on hint for shortest path with H
+    // Toogling hint for shortest path with H
     if (IsKeyPressed(KEY_H))
     {
         this->show_shortest_path = !show_shortest_path;
     }
 }
-// snake reset method
+// snake reset method and bring the snake to its initial stage
 void Snake::Reset()
 {
-    // brfore insering the new positions remove the already having grids of snake
+    // berfore insering the new positions remove the already having segments of snake
     while (body.counter > 0)
     {
         body.deleteRear();

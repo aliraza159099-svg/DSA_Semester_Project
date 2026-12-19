@@ -2,20 +2,6 @@
 #include "my_deque.h"
 #include <iostream>
 
-/*
-The deque is a simple array implementation
-
-insertFront
-insertRear
-
-deleteFront
-deleteRear
-
-isFull
-*/
-
-// Setting the  limit very large because snake cannot be this large anyway.
-
 template <typename T>
 my_deque<T>::my_deque(int limit)
 {
@@ -23,17 +9,20 @@ my_deque<T>::my_deque(int limit)
     rear = 0;
     counter = 0;
     maxSize = limit;
-    array = new T[limit];
+    array = new T[limit];//dynamic array to access the sanke segments
 }
+//the destructor method
 template <typename T>
 my_deque<T>::~my_deque()
 {
     delete[] array;
 };
 
+//method to insert the friont
 template <typename T>
 void my_deque<T>::insertFront(T data)
 {
+    //check whether we have enough space to add new segment
     if (counter >= maxSize)
     {
         std::cout << "The deque is full \n";

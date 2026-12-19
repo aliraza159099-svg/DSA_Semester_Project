@@ -4,18 +4,6 @@ template <typename T>
 class my_deque
 {
 public:
-    /*
-    The deque is a simple array implementation
-
-    insertFront
-    insertRear
-
-    deleteFront
-    deleteRear
-
-    isFull
-    */
-
     my_deque(int limit = 10000);
     ~my_deque();
 
@@ -31,7 +19,7 @@ public:
     T &operator[](const int i);
 
     // Public because need to be accessed outside;
-    int counter = 0;
+    int counter = 0;//to count the current number of elements in the sanke body
     int maxSize;
     T *array;
 
