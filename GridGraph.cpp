@@ -54,7 +54,7 @@ std::vector<std::pair<int, int>> GridGraph::BFS(Snake &snake, std::pair<int, int
         }
 
         // Go Through the grid vector and push to queue;
-        for (int i = 0; i < this->Graph[current_position.first][current_position.second].size(); i++)
+        for (size_t i = 0; i < this->Graph[current_position.first][current_position.second].size(); i++)
         {
             std::pair<int, int> new_position = this->Graph[current_position.first][current_position.second][i];
             if (!visited[new_position.first][new_position.second])

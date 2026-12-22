@@ -17,9 +17,9 @@ bool checkInterval(double interval)
 
 int main()
 {
-    //this set up the window for the game as per our sizes defined in the globals.h file, named as Snake Game
+    // this set up the window for the game as per our sizes defined in the globals.h file, named as Snake Game
     InitWindow(CELL_SIZE * CELL_COUNT, CELL_SIZE * CELL_COUNT, "Snake Game");
-    SetTargetFPS(60); // sets the maximum frame rate for your game loop 
+    SetTargetFPS(60); // sets the maximum frame rate for your game loop
 
     // Game obj
     Game game = Game();
@@ -28,7 +28,7 @@ int main()
     {
         // starts the drawing
         BeginDrawing();
-        //set the background to Black
+        // set the background to Black
         ClearBackground(BLACK);
         if (checkInterval(game.move_interval))
         {
